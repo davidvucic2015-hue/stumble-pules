@@ -134,6 +134,10 @@ section.floor{background:radial-gradient(60% 80% at 50% 110%,#c43cff,transparent
 .floor .wrap{background:linear-gradient(160deg,#6422c4,#3b1083);border:5px solid var(--ink);border-radius:28px;box-shadow:0 10px 0 var(--ink),0 0 60px #a80dff88;padding-block:48px;max-width:760px;width:calc(100% - 32px);box-sizing:border-box}
 .floor h2::after{display:none}
 .floor p{margin-top:14px}
+
+.pop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#0d0216cc}
+.pop>div{background:linear-gradient(160deg,#6422c4,#3b1083);border:5px solid var(--ink);border-radius:24px;box-shadow:0 10px 0 var(--ink),0 0 50px var(--neon);padding:32px 26px;text-align:center;width:min(380px,100%);box-sizing:border-box}
+.pop h2{font-size:2.2rem}.pop p{margin:14px auto 0}.pop .btns{justify-content:center}
 </style>
 </head>
 <body>
@@ -205,7 +209,7 @@ section.floor{background:radial-gradient(60% 80% at 50% 110%,#c43cff,transparent
 
 <script>
 // Paste your Discord invite link between the quotes:
-const DISCORD = "";
+const DISCORD = "https://discord.gg/jmsPd7ftT";
 const nav=document.getElementById('nav'),menu=document.getElementById('menu');
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
 nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded',false)};
@@ -230,6 +234,23 @@ if(!calm){
     c.onpointerleave=()=>c.style.transform='';
   });
 }
+})();
+</script>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle" hidden><div>
+<h2 id="popTitle">Go to Discord</h2>
+<p>Download Stumble Pules from our Discord server.</p>
+<div class="btns"><a class="btn" href="https://discord.gg/jmsPd7ftT" target="_blank" rel="noopener">Open Discord</a><button class="btn alt" id="popClose">Close</button></div>
+</div></div>
+<script>
+(()=>{
+const pop=document.getElementById('pop'),close=()=>pop.hidden=true;
+document.querySelectorAll('a').forEach(a=>{
+  if(!pop.contains(a)&&a.textContent.trim().startsWith('Download'))
+    a.addEventListener('click',e=>{e.preventDefault();pop.hidden=false;pop.querySelector('a').focus()});
+});
+document.getElementById('popClose').onclick=close;
+pop.onclick=e=>{if(e.target===pop)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
 </body>

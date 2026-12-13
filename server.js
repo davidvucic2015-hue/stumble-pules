@@ -2,7 +2,12 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const page = fs.readFileSync(path.join(__dirname, 'public', 'index.html'));
+// works whether index.html sits next to this file or inside "public"
+const file = ['index.html', 'public/index.html']
+  .map(f => path.join(__dirname, f))
+  .find(f => fs.existsSync(f));
+if (!file) throw new Error('index.html is missing. Upload it next to server.js.');
+const page = fs.readFileSync(file);
 const port = process.env.PORT || 3000;
 
 http.createServer((req, res) => {
